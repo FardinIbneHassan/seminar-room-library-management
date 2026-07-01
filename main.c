@@ -1,31 +1,31 @@
+#include <windows.h>
+#include <direct.h>
+
 #include "auth.h"
 #include "books.h"
 #include "transactions.h"
 #include "reports.h"
-#include <direct.h>
-
-_mkdir("data");
-
-#include <windows.h>
-
-HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
-
-DWORD dwMode = 0;
-
-GetConsoleMode(hOut, &dwMode);
-
-dwMode |= ENABLE_VIRTUAL_TERMINAL_PROCESSING;
-
-SetConsoleMode(hOut, dwMode);
 
 int main()
 {
+    /* Create data folder if missing */
+    _mkdir("data");
+
+    /* Enable ANSI colors on Windows */
+    // HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
+
+    // DWORD dwMode = 0;
+
+    // GetConsoleMode(hOut, &dwMode);
+
+    // dwMode |= ENABLE_VIRTUAL_TERMINAL_PROCESSING;
+
+    // SetConsoleMode(hOut, dwMode);
+
     User loggedUser;
 
     initializeUsers();
-
     initializeBooks();
-
     initializeTransactions();
 
     while (1)
@@ -40,8 +40,7 @@ int main()
 
         printf("\nChoice: ");
 
-        int choice =
-            getInteger();
+        int choice = getInteger();
 
         switch (choice)
         {
@@ -51,18 +50,15 @@ int main()
             {
                 if (loggedUser.isAdmin)
                 {
-                    adminMenu(
-                        &loggedUser);
+                    adminMenu(&loggedUser);
                 }
                 else
                 {
-                    studentMenu(
-                        &loggedUser);
+                    studentMenu(&loggedUser);
                 }
             }
 
             pauseScreen();
-
             break;
 
         case 0:
