@@ -44,4 +44,13 @@ int validateUser(
 
 void listAllUsers();
 
+void registerStudent();
+
+void removeStudent();
+
+void searchStudent();
+
+int generateUserID();
+
+void listStudents();
 #endif

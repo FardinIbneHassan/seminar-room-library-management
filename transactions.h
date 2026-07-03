@@ -59,4 +59,6 @@ Transaction *findTransactionByID(int transactionID);
 
 Transaction *findActiveTransactionByBookID(int bookID);
 
+void viewIssueHistory();
+
 #endif

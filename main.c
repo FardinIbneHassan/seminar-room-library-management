@@ -5,6 +5,7 @@
 #include "books.h"
 #include "transactions.h"
 #include "reports.h"
+#include "users.h"
 
 int main()
 {
@@ -42,24 +43,44 @@ int main()
 
         int choice = getInteger();
 
+        printf("\n");
+
         switch (choice)
         {
-        case 1:
 
-            if (login(&loggedUser))
+        case 1:
+        {
+            int loginType;
+
+            printf("1. Admin Login\n");
+            printf("2. Student Login\n");
+
+            printf("\nChoice: ");
+
+            loginType = getInteger();
+
+            if (loginType == 1)
             {
-                if (loggedUser.isAdmin)
+                if (adminLogin(&loggedUser))
                 {
                     adminMenu(&loggedUser);
                 }
-                else
+            }
+            else if (loginType == 2)
+            {
+                if (studentLogin(&loggedUser))
                 {
                     studentMenu(&loggedUser);
                 }
             }
+            else
+            {
+                printError("Invalid choice.");
+            }
 
             pauseScreen();
             break;
+        }
 
         case 0:
 

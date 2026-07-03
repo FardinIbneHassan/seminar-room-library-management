@@ -461,6 +461,54 @@ findTransactionByID(
     return NULL;
 }
 
+void viewIssueHistory()
+{
+    FILE *fp;
+
+    Transaction transaction;
+
+    clearScreen();
+
+    printHeader("ISSUE HISTORY");
+
+    fp = fopen(
+        TRANSACTIONS_FILE,
+        "rb");
+
+    if (!fp)
+    {
+        pauseScreen();
+        return;
+    }
+
+    printf("%-8s %-8s %-8s %-10s\n",
+           "TID",
+           "BOOK",
+           "USER",
+           "STATUS");
+
+    printf("----------------------------------\n");
+
+    while (fread(
+        &transaction,
+        sizeof(Transaction),
+        1,
+        fp))
+    {
+        printf("%-8d %-8d %-8d %-10s\n",
+               transaction.transactionID,
+               transaction.bookID,
+               transaction.borrowerID,
+               transaction.returned
+                   ? "Returned"
+                   : "Issued");
+    }
+
+    fclose(fp);
+
+    pauseScreen();
+}
+
 Transaction *
 findActiveTransactionByBookID(
     int bookID)

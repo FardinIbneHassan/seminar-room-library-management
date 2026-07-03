@@ -223,3 +223,211 @@ void listAllUsers()
 
     fclose(fp);
 }
+
+int generateUserID()
+{
+    FILE *fp;
+
+    User user;
+
+    int maxID = 0;
+
+    fp = fopen(USERS_FILE, "rb");
+
+    if (!fp)
+        return 1;
+
+    while (fread(&user, sizeof(User), 1, fp))
+    {
+        if (user.userID > maxID)
+            maxID = user.userID;
+    }
+
+    fclose(fp);
+
+    return maxID + 1;
+}
+
+void registerStudent()
+{
+    User student;
+
+    clearScreen();
+
+    printHeader("REGISTER STUDENT");
+
+    student.userID =
+        generateUserID();
+
+    printf("Full Name: ");
+    getString(student.fullName,
+              sizeof(student.fullName));
+
+    printf("Username: ");
+    getString(student.username,
+              sizeof(student.username));
+
+    if (usernameExists(student.username))
+    {
+        printError("Username already exists.");
+        pauseScreen();
+        return;
+    }
+
+    printf("Password: ");
+    getPassword(student.password);
+
+    student.isAdmin = 0;
+
+    addUser(student);
+
+    printSuccess("Student registered.");
+
+    printf("Student ID: %d\n",
+           student.userID);
+
+    pauseScreen();
+}
+
+void removeStudent()
+{
+    int userID;
+
+    FILE *fp;
+    FILE *temp;
+
+    User user;
+
+    int found = 0;
+
+    clearScreen();
+
+    printHeader("REMOVE STUDENT");
+
+    printf("Student ID: ");
+
+    userID = getInteger();
+
+    fp = fopen(USERS_FILE, "rb");
+    temp = fopen("temp.dat", "wb");
+
+    while (fread(&user, sizeof(User), 1, fp))
+    {
+        if (user.userID == userID &&
+            !user.isAdmin)
+        {
+            found = 1;
+            continue;
+        }
+
+        fwrite(&user,
+               sizeof(User),
+               1,
+               temp);
+    }
+
+    fclose(fp);
+    fclose(temp);
+
+    remove(USERS_FILE);
+    rename("temp.dat",
+           USERS_FILE);
+
+    if (found)
+        printSuccess("Student removed.");
+    else
+        printError("Student not found.");
+
+    pauseScreen();
+}
+
+void searchStudent()
+{
+    FILE *fp;
+
+    User user;
+
+    char keyword[100];
+
+    clearScreen();
+
+    printHeader("SEARCH STUDENT");
+
+    printf("Name or Username: ");
+
+    getString(keyword,
+              sizeof(keyword));
+
+    fp = fopen(USERS_FILE, "rb");
+
+    if (!fp)
+    {
+        pauseScreen();
+        return;
+    }
+
+    while (fread(&user, sizeof(User), 1, fp))
+    {
+        if (!user.isAdmin)
+        {
+            if (strstr(user.fullName,
+                       keyword) ||
+                strstr(user.username,
+                       keyword))
+            {
+                printf("\n");
+
+                printf("ID: %d\n",
+                       user.userID);
+
+                printf("Name: %s\n",
+                       user.fullName);
+
+                printf("Username: %s\n",
+                       user.username);
+            }
+        }
+    }
+
+    fclose(fp);
+
+    pauseScreen();
+}
+
+void listStudents()
+{
+    FILE *fp;
+
+    User user;
+
+    clearScreen();
+
+    printHeader("REGISTERED STUDENTS");
+
+    fp = fopen(USERS_FILE, "rb");
+
+    if (!fp)
+        return;
+
+    printf("%-8s %-25s %-20s\n",
+           "ID",
+           "NAME",
+           "USERNAME");
+
+    printf("--------------------------------------------\n");
+
+    while (fread(&user, sizeof(User), 1, fp))
+    {
+        if (!user.isAdmin)
+        {
+            printf("%-8d %-25s %-20s\n",
+                   user.userID,
+                   user.fullName,
+                   user.username);
+        }
+    }
+
+    fclose(fp);
+
+    pauseScreen();
+}

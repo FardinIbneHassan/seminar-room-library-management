@@ -2,6 +2,59 @@
 #include "books.h"
 #include "transactions.h"
 #include "reports.h"
+#include "users.h"
+
+int adminLogin(User *loggedUser)
+{
+    char username[50];
+    char password[50];
+
+    clearScreen();
+
+    printHeader("ADMIN LOGIN");
+
+    printf("Username: ");
+    getString(username, sizeof(username));
+
+    printf("Password: ");
+    getPassword(password);
+
+    if (validateUser(username, password, loggedUser) && loggedUser->isAdmin)
+    {
+        printSuccess("Admin login successful.");
+        return 1;
+    }
+
+    printError("Invalid admin credentials.");
+
+    return 0;
+}
+
+int studentLogin(User *loggedUser)
+{
+    char username[50];
+    char password[50];
+
+    clearScreen();
+
+    printHeader("STUDENT LOGIN");
+
+    printf("Username: ");
+    getString(username, sizeof(username));
+
+    printf("Password: ");
+    getPassword(password);
+
+    if (validateUser(username, password, loggedUser) && !loggedUser->isAdmin)
+    {
+        printSuccess("Student login successful.");
+        return 1;
+    }
+
+    printError("Invalid student credentials.");
+
+    return 0;
+}
 
 int login(User *loggedUser)
 {
@@ -44,12 +97,19 @@ void adminMenu(User *loggedUser)
         printf("2. Remove Book\n");
         printf("3. Update Book\n");
         printf("4. Search Books\n");
-        printf("5. View Available Books\n");
-        printf("6. Issue Book\n");
-        printf("7. Return Book\n");
-        printf("8. Reports\n");
-        printf("9. Export Reports (CSV)\n");
-        printf("0. Logout\n");
+        printf("5. View Available Books\n\n");
+        printf("6. Register New Student\n");
+        printf("7. Remove Student\n");
+        printf("8. Students List\n");
+        printf("9. Search Student\n\n");
+        printf("10. Issue Book\n");
+        printf("11. Return Book\n");
+        printf("12. Issued Books");
+        printf("13. Overdue Books\n");
+        printf("14. View Issue History\n\n");
+        printf("15. Reports\n");
+        printf("16. Export Reports (CSV)\n\n");
+        printf("17. Logout\n");
 
         printf("\nChoice: ");
 
@@ -78,22 +138,50 @@ void adminMenu(User *loggedUser)
             break;
 
         case 6:
-            issueBook();
+            registerStudent();
             break;
 
         case 7:
-            returnBook();
+            removeStudent();
             break;
 
         case 8:
-            reportsMenu();
+            listStudents();
             break;
 
         case 9:
+            searchStudent();
+            break;
+
+        case 10:
+            issueBook();
+            break;
+
+        case 11:
+            returnBook();
+            break;
+
+        case 12:
+            issuedBooksReport();
+            break;
+
+        case 13:
+            overdueBooksReport();
+            break;
+
+        case 14:
+            viewIssueHistory();
+            break;
+
+        case 15:
+            reportsMenu();
+            break;
+
+        case 16:
             exportBooksCSV();
             break;
 
-        case 0:
+        case 17:
             return;
 
         default:
