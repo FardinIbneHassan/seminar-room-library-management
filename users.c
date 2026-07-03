@@ -200,7 +200,7 @@ void listAllUsers()
         return;
     }
 
-    printHeader("REGISTERED USERS");
+    printHeader("                    REGISTERED USERS");
 
     printf(
         "%-10s %-20s %-25s %-10s\n",
@@ -254,7 +254,7 @@ void registerStudent()
 
     clearScreen();
 
-    printHeader("REGISTER STUDENT");
+    printHeader("                   REGISTER STUDENT");
 
     student.userID =
         generateUserID();
@@ -302,7 +302,7 @@ void removeStudent()
 
     clearScreen();
 
-    printHeader("REMOVE STUDENT");
+    printHeader("                    REMOVE STUDENT");
 
     printf("Student ID: ");
 
@@ -351,7 +351,7 @@ void searchStudent()
 
     clearScreen();
 
-    printHeader("SEARCH STUDENT");
+    printHeader("                    SEARCH STUDENT");
 
     printf("Name or Username: ");
 
@@ -402,7 +402,7 @@ void listStudents()
 
     clearScreen();
 
-    printHeader("REGISTERED STUDENTS");
+    printHeader("                   REGISTERED STUDENTS");
 
     fp = fopen(USERS_FILE, "rb");
 

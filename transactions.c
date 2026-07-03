@@ -85,7 +85,7 @@ void issueBook()
 
     clearScreen();
 
-    printHeader("ISSUE BOOK");
+    printHeader("                     ISSUE BOOK");
 
     printf("Book ID: ");
     bookID = getInteger();
@@ -188,7 +188,7 @@ void returnBook()
 
     clearScreen();
 
-    printHeader("RETURN BOOK");
+    printHeader("                    RETURN BOOK");
 
     printf("Transaction ID: ");
 
@@ -298,7 +298,7 @@ void viewBorrowHistory(int userID)
     clearScreen();
 
     printHeader(
-        "BORROW HISTORY");
+        "                BORROW HISTORY");
 
     fp = fopen(
         TRANSACTIONS_FILE,
@@ -307,7 +307,7 @@ void viewBorrowHistory(int userID)
     if (!fp)
     {
         printError(
-            "Transaction file missing.");
+            "                   Transaction file missing.");
 
         pauseScreen();
 
@@ -372,7 +372,7 @@ void viewCurrentBorrowedBooks(
     clearScreen();
 
     printHeader(
-        "CURRENT BORROWED BOOKS");
+        "          CURRENT BORROWED BOOKS");
 
     fp = fopen(
         TRANSACTIONS_FILE,
@@ -469,7 +469,7 @@ void viewIssueHistory()
 
     clearScreen();
 
-    printHeader("ISSUE HISTORY");
+    printHeader("              ISSUE HISTORY");
 
     fp = fopen(
         TRANSACTIONS_FILE,

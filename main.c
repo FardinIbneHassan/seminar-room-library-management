@@ -9,19 +9,7 @@
 
 int main()
 {
-    /* Create data folder if missing */
     _mkdir("data");
-
-    /* Enable ANSI colors on Windows */
-    // HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
-
-    // DWORD dwMode = 0;
-
-    // GetConsoleMode(hOut, &dwMode);
-
-    // dwMode |= ENABLE_VIRTUAL_TERMINAL_PROCESSING;
-
-    // SetConsoleMode(hOut, dwMode);
 
     User loggedUser;
 
@@ -33,8 +21,7 @@ int main()
     {
         clearScreen();
 
-        printHeader(
-            "EEE SEMINAR ROOM BOOK MANAGEMENT SYSTEM");
+        printHeader("          EEE SEMINAR ROOM BOOK MANAGEMENT SYSTEM");
 
         printf("1. Login\n");
         printf("0. Exit\n");

@@ -54,7 +54,7 @@ void addBook()
 
     clearScreen();
 
-    printHeader("ADD NEW BOOK");
+    printHeader("                        ADD NEW BOOK");
 
     book.bookID = generateBookID();
 
@@ -116,7 +116,7 @@ void removeBook()
 
     clearScreen();
 
-    printHeader("REMOVE BOOK");
+    printHeader("                        REMOVE BOOK");
 
     printf("Book ID: ");
     id = getInteger();
@@ -168,7 +168,7 @@ void updateBook()
 
     clearScreen();
 
-    printHeader("UPDATE BOOK");
+    printHeader("                     UPDATE BOOK");
 
     printf("Book ID: ");
 
@@ -217,7 +217,7 @@ void searchBooksMenu()
     {
         clearScreen();
 
-        printHeader("SEARCH BOOKS");
+        printHeader("                    SEARCH BOOKS");
 
         printf("1. By ID\n");
         printf("2. By Title\n");
@@ -344,28 +344,28 @@ static void searchField(int mode)
 void searchByTitle()
 {
     clearScreen();
-    printHeader("SEARCH BY TITLE");
+    printHeader("                   SEARCH BY TITLE");
     searchField(1);
 }
 
 void searchByAuthor()
 {
     clearScreen();
-    printHeader("SEARCH BY AUTHOR");
+    printHeader("                   SEARCH BY AUTHOR");
     searchField(2);
 }
 
 void searchByPublisher()
 {
     clearScreen();
-    printHeader("SEARCH BY PUBLISHER");
+    printHeader("                SEARCH BY PUBLISHER");
     searchField(3);
 }
 
 void searchByCategory()
 {
     clearScreen();
-    printHeader("SEARCH BY CATEGORY");
+    printHeader("                    SEARCH BY CATEGORY");
     searchField(4);
 }
 
@@ -381,7 +381,7 @@ void listAvailableBooks()
 
     clearScreen();
 
-    printHeader("AVAILABLE BOOKS");
+    printHeader("                    AVAILABLE BOOKS");
 
     printf("%-8s %-35s %-20s %-10s\n",
            "ID",

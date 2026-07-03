@@ -11,7 +11,7 @@ int adminLogin(User *loggedUser)
 
     clearScreen();
 
-    printHeader("ADMIN LOGIN");
+    printHeader("                       ADMIN LOGIN");
 
     printf("Username: ");
     getString(username, sizeof(username));
@@ -37,7 +37,7 @@ int studentLogin(User *loggedUser)
 
     clearScreen();
 
-    printHeader("STUDENT LOGIN");
+    printHeader("                         STUDENT LOGIN");
 
     printf("Username: ");
     getString(username, sizeof(username));
@@ -63,7 +63,7 @@ int login(User *loggedUser)
 
     clearScreen();
 
-    printHeader("EEE DU LIBRARY MANAGEMENT SYSTEM");
+    printHeader("               EEE DU LIBRARY MANAGEMENT SYSTEM");
 
     printf("Username: ");
     getString(username, sizeof(username));
@@ -89,7 +89,7 @@ void adminMenu(User *loggedUser)
     {
         clearScreen();
 
-        printHeader("ADMIN PANEL");
+        printHeader("                      ADMIN PANEL");
 
         printf("Logged in as: %s\n\n", loggedUser->fullName);
 
@@ -104,7 +104,7 @@ void adminMenu(User *loggedUser)
         printf("9. Search Student\n\n");
         printf("10. Issue Book\n");
         printf("11. Return Book\n");
-        printf("12. Issued Books");
+        printf("12. Issued Books\n");
         printf("13. Overdue Books\n");
         printf("14. View Issue History\n\n");
         printf("15. Reports\n");
@@ -199,7 +199,7 @@ void studentMenu(User *loggedUser)
     {
         clearScreen();
 
-        printHeader("STUDENT PANEL");
+        printHeader("                       STUDENT PANEL");
 
         printf("Welcome %s\n\n", loggedUser->fullName);
 

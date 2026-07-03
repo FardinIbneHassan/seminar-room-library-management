@@ -12,7 +12,7 @@ void reportsMenu()
     {
         clearScreen();
 
-        printHeader("REPORTS");
+        printHeader("                   REPORTS");
 
         printf("1. Available Books Report\n");
         printf("2. Issued Books Report\n");
@@ -70,7 +70,7 @@ void availableBooksReport()
 
     clearScreen();
 
-    printHeader("AVAILABLE BOOKS");
+    printHeader("                    AVAILABLE BOOKS");
 
     fp = fopen(BOOKS_FILE, "rb");
 
@@ -119,7 +119,7 @@ void issuedBooksReport()
 
     clearScreen();
 
-    printHeader("ISSUED BOOKS");
+    printHeader("                   ISSUED BOOKS");
 
     fp = fopen(TRANSACTIONS_FILE, "rb");
 
@@ -181,7 +181,7 @@ void overdueBooksReport()
 
     clearScreen();
 
-    printHeader("OVERDUE BOOKS");
+    printHeader("                OVERDUE BOOKS");
 
     fp = fopen(
         TRANSACTIONS_FILE,
@@ -257,7 +257,7 @@ void categoryWiseReport()
 
     clearScreen();
 
-    printHeader("CATEGORY REPORT");
+    printHeader("                    CATEGORY REPORT");
 
     fp = fopen(BOOKS_FILE, "rb");
 
@@ -329,7 +329,7 @@ void detailedBooksReport()
 
     clearScreen();
 
-    printHeader("DETAILED BOOK REPORT");
+    printHeader("                    DETAILED BOOK REPORT");
 
     fp = fopen(
         BOOKS_FILE,
