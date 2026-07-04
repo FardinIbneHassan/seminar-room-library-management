@@ -381,15 +381,10 @@ void listAvailableBooks()
 
     clearScreen();
 
-    printHeader("                    AVAILABLE BOOKS");
+    printHeader("                      AVAILABLE BOOKS");
 
-    printf("%-8s %-35s %-20s %-10s\n",
-           "ID",
-           "TITLE",
-           "AUTHOR",
-           "COPIES");
-
-    printf("-----------------------------------------------------------------\n");
+    printf("%-6.6s %-45.45s %-40.40s %-9.9s\n", "ID", "TITLE", "AUTHOR", "AVAILABLE");
+    printf("------------------------------------------------------------------------------------------------------\n");
 
     fp = fopen(BOOKS_FILE, "rb");
 
@@ -426,7 +421,7 @@ void displayBook(Book book)
 
 void displayBookRow(Book book)
 {
-    printf("%-8d %-35s %-20s %-10d\n",
+    printf("%-6d %-45.45s %-40.40s %-9d\n",
            book.bookID,
            book.title,
            book.author,

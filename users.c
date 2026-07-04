@@ -21,7 +21,10 @@ void initializeUsers()
             1,
             "admin",
             "admin123",
-            "System Administrator",
+            "Administrator",
+            "Adminstration",
+            "N/A",
+            "N/A",
             1};
 
     User student =
@@ -30,6 +33,9 @@ void initializeUsers()
             "student",
             "student123",
             "Default Student",
+            "EEE",
+            "2024-25",
+            "2024-992-202",
             0};
 
     fwrite(&admin, sizeof(User), 1, fp);
@@ -263,6 +269,18 @@ void registerStudent()
     getString(student.fullName,
               sizeof(student.fullName));
 
+    printf("Department: ");
+    getString(student.department,
+              sizeof(student.department));
+
+    printf("Session: ");
+    getString(student.session,
+              sizeof(student.session));
+
+    printf("Registration No: ");
+    getString(student.registrationNo,
+              sizeof(student.registrationNo));
+
     printf("Username: ");
     getString(student.username,
               sizeof(student.username));
@@ -377,13 +395,22 @@ void searchStudent()
             {
                 printf("\n");
 
-                printf("ID: %d\n",
+                printf("Student ID : %d\n",
                        user.userID);
 
-                printf("Name: %s\n",
+                printf("Name       : %s\n",
                        user.fullName);
 
-                printf("Username: %s\n",
+                printf("Department : %s\n",
+                       user.department);
+
+                printf("Session    : %s\n",
+                       user.session);
+
+                printf("Reg No     : %s\n",
+                       user.registrationNo);
+
+                printf("Username   : %s\n",
                        user.username);
             }
         }
@@ -409,21 +436,25 @@ void listStudents()
     if (!fp)
         return;
 
-    printf("%-8s %-25s %-20s\n",
+    printf("%-6s %-25s %-15s %-12s %-15s\n",
            "ID",
            "NAME",
-           "USERNAME");
+           "DEPT",
+           "SESSION",
+           "REG NO");
 
-    printf("--------------------------------------------\n");
+    printf("-----------------------------------------------------------------------\n");
 
     while (fread(&user, sizeof(User), 1, fp))
     {
         if (!user.isAdmin)
         {
-            printf("%-8d %-25s %-20s\n",
+            printf("%-6d %-25s %-15s %-12s %-15s\n",
                    user.userID,
                    user.fullName,
-                   user.username);
+                   user.department,
+                   user.session,
+                   user.registrationNo);
         }
     }
 

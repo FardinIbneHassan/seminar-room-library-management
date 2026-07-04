@@ -15,6 +15,12 @@ typedef struct
 
     char fullName[100];
 
+    char department[100];
+
+    char session[20];
+
+    char registrationNo[30];
+
     int isAdmin;
 
 } User;

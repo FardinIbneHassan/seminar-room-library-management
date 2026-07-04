@@ -372,7 +372,7 @@ void viewCurrentBorrowedBooks(
     clearScreen();
 
     printHeader(
-        "          CURRENT BORROWED BOOKS");
+        "               CURRENT BORROWED BOOKS");
 
     fp = fopen(
         TRANSACTIONS_FILE,
@@ -469,7 +469,7 @@ void viewIssueHistory()
 
     clearScreen();
 
-    printHeader("              ISSUE HISTORY");
+    printHeader("                     ISSUE HISTORY");
 
     fp = fopen(
         TRANSACTIONS_FILE,
